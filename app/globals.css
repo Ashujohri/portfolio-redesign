@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --color-bg: #0b0e14;
+  --color-surface: #131720;
+  --color-surface-alt: #1b212c;
+  --color-border: #242b38;
+  --color-text: #d8dee9;
+  --color-text-dim: #8b93a7;
+  --color-text-faint: #5b6376;
+  --color-heading: #eef2f7;
+  --color-add: #3fb950;
+  --color-add-dim: rgba(63, 185, 80, 0.12);
+  --color-del: #f85149;
+  --color-del-dim: rgba(248, 81, 73, 0.1);
+  --color-gold: #e3b341;
+  --color-gold-dim: rgba(227, 179, 65, 0.12);
+  --color-on-gold: #1a1400;
+  --color-add-soft: #c9e8ce;
+  --color-gold-soft: #f0dfa8;
+}
+
+[data-theme="light"] {
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef0ec;
+  --color-border: #dcdfd9;
+  --color-text: #2b2f28;
+  --color-text-dim: #565c52;
+  --color-text-faint: #8b9186;
+  --color-heading: #14170f;
+  --color-add: #1a7f37;
+  --color-add-dim: rgba(26, 127, 55, 0.1);
+  --color-del: #cf222e;
+  --color-del-dim: rgba(207, 34, 46, 0.08);
+  --color-gold: #9a6700;
+  --color-gold-dim: rgba(154, 103, 0, 0.12);
+  --color-on-gold: #fffbea;
+  --color-add-soft: #1a7f37;
+  --color-gold-soft: #6b4a00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-border) 55%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-on-gold);
+}
+
+:focus-visible {
+  outline: 2px solid #e3b341;
+  outline-offset: 2px;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.diff-line {
+  opacity: 0;
+  animation: fadeIn 0.4s forwards;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
